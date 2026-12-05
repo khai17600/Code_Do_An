@@ -1,0 +1,16 @@
+**/.venv/
+**/gui_env/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.pio/
+**/managed_components/
+**/build/
+**/install/
+**/log/
+**/.vscode/
+.env
+.env.*
+!*.example
+elevator_robot/experiment_results/*
+!elevator_robot/experiment_results/20261204_*/

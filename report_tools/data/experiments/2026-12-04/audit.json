@@ -1,0 +1,151 @@
+{
+  "source_files_sha256": {
+    "/home/khai/elevator_robot/experiment_results/20261204_172940_bded4b6a/metadata.json": "8edfdf4c8ae5e116999ca8237db75b3dd4ee444b70bd6fde02e7f34a3a142074",
+    "/home/khai/elevator_robot/experiment_results/20261204_172940_bded4b6a/trials.csv": "236e53ae8960cc84d5b004a65cb8e6221b09aeac8a77ee94bc2652b0df34cc61",
+    "/home/khai/elevator_robot/experiment_results/20261204_172940_bded4b6a/steps.csv": "13bb75b15de3e9d694d9838f8e88280de32a2df9ffaf2c5f5d386bdb8f86bcb4",
+    "/home/khai/elevator_robot/experiment_results/20261204_172940_bded4b6a/commands.csv": "8217dd80d11d875634dee41f3b5469459461450dbf963eb5b187c5f57f966d06",
+    "/home/khai/elevator_robot/experiment_results/20261204_172940_bded4b6a/manager_events.jsonl": "b72a7a9e6d8d92c250ede9e2d940f0cf9849e3e84eae8df6b7e87e7c68a3608a",
+    "/home/khai/elevator_robot/experiment_results/20261204_172940_bded4b6a/events.jsonl": "09802d613385cba44c7e3f7b7d46b209e8a2bc56c7cb90f97d44a96298d6ee8f",
+    "/home/khai/elevator_robot/experiment_results/20261204_172940_bded4b6a/summary.json": "f8f28b982e122d8321cd649df75b4b2002a56b10766db39e0565b60a09eaa050",
+    "/home/khai/elevator_robot/experiment_results/20261204_173650_5cab6c2c/metadata.json": "4b293f6590158afdfadc4d0ee7fc3ca04616ab84b9eaa5ca0943c08349cb28d3",
+    "/home/khai/elevator_robot/experiment_results/20261204_173650_5cab6c2c/trials.csv": "232864ee55a48c0220b1390a028673943034edc252ce0103b6c75b40ba1c627f",
+    "/home/khai/elevator_robot/experiment_results/20261204_173650_5cab6c2c/steps.csv": "18a9ecb2d145eeefb3c0d13e7c51b1f371b5f934a26e8dadcc8c3a81224e8919",
+    "/home/khai/elevator_robot/experiment_results/20261204_173650_5cab6c2c/commands.csv": "fa54d36c271037ef4a9b3065f9831a55973c9f08379b5c7876c598c9159f9000",
+    "/home/khai/elevator_robot/experiment_results/20261204_173650_5cab6c2c/manager_events.jsonl": "0ef77d54b307021612666aa08cc21bf167a1ec9888898875c1b06e7e8d50ca60",
+    "/home/khai/elevator_robot/experiment_results/20261204_173650_5cab6c2c/events.jsonl": "e70d1e8d05137efc40c57ed73149adec1ff08b03db7299aefabfad21f63bbeec",
+    "/home/khai/elevator_robot/experiment_results/20261204_173650_5cab6c2c/summary.json": "23753ac49b2668351c77f73b1a7fcfce162b30a17fec896016dddbf1446dd81f",
+    "/home/khai/elevator_robot/experiment_results/20261204_175412_8b62c907/metadata.json": "9984a7dafb141dc800aaff4390f958c868bae852bcfd557a3a903718eaad540b",
+    "/home/khai/elevator_robot/experiment_results/20261204_175412_8b62c907/trials.csv": "7b7a9c83db44394a485497c066fa247a4a9f7e476b7986a5a401a4254f2c30d7",
+    "/home/khai/elevator_robot/experiment_results/20261204_175412_8b62c907/steps.csv": "b89f36020a673d4272e1b604b0f6f54ba936071ba7a445c3a7baf2e01e077f7d",
+    "/home/khai/elevator_robot/experiment_results/20261204_175412_8b62c907/commands.csv": "814c168b1431dc04e2f6c7a2f73ae5725e892756da26d4365999f4f791632a7f",
+    "/home/khai/elevator_robot/experiment_results/20261204_175412_8b62c907/manager_events.jsonl": "e030fc41b1287bdc85471bc89690f4439c65af74c5f45ed2f66af3ec9ed1da38",
+    "/home/khai/elevator_robot/experiment_results/20261204_175412_8b62c907/events.jsonl": "f793a6c16fd88df8b1491abb8ec2a5cf14379cff4696adde881c0c09bbdbd019",
+    "/home/khai/elevator_robot/experiment_results/20261204_175412_8b62c907/summary.json": "5e163f3991ef19e8cfea63b4bf8e23066999d911f9266f288c650d14b96c51fe"
+  },
+  "room_config_sha256": "18deee822eb54a6b299813bc6040ff326cee9693db219497e66c9c17f315bb20",
+  "exclusions": [
+    {
+      "session": "20261204_175412_8b62c907",
+      "trial": "6",
+      "cycle": "1",
+      "start_room": "202",
+      "destination_room": "101",
+      "start_floor": "2",
+      "destination_floor": "1",
+      "trip_id": "2645b81b45ed41109e9dcad23e9a6459",
+      "result": "MANAGER_FAILED",
+      "elapsed_s": "118.399",
+      "observed_acceptance_s": "0.399",
+      "last_step": "CLOSING_DOOR",
+      "reported_floor": "1",
+      "amcl_x_m": "-3.3593669525141308",
+      "amcl_y_m": "2.5712338886948474",
+      "amcl_end_error_m": "",
+      "detail": "ESP từ chối CLOSE_DOOR: EXPIRED_REQUEST",
+      "amcl_start_x_m": "0.13979657667379167",
+      "amcl_start_y_m": "-5.398915244435357",
+      "amcl_start_error_m": "0.1441",
+      "failure_class": "",
+      "manager_total_s": "118.00932603599904",
+      "manual_end_error_cm": "",
+      "failure_heartbeat_age_s": "",
+      "entry_hold_to_goal_s": "0.006",
+      "exit_hold_to_goal_s": "8.572",
+      "amcl_ready_to_exit_goal_s": "0.004",
+      "link_loss_to_goal_cancel_s": "",
+      "exclusion_reason": "Door-closing failure excluded from the selected completed-trip analysis."
+    }
+  ],
+  "checks": [
+    {
+      "trip_id": "0398560acf0749acb5659d740895aecf",
+      "trace_duration_s": 108.50263763700059,
+      "steps_sum_s": 108.503,
+      "recalculated_amcl_error_m": 0.22088458835896094
+    },
+    {
+      "trip_id": "fd74c0e3409f4884abf6044d4ca5faf8",
+      "trace_duration_s": 113.39945104199978,
+      "steps_sum_s": 113.398,
+      "recalculated_amcl_error_m": 0.083961508198985
+    },
+    {
+      "trip_id": "3e3ca37371084eabab06e19d1ac6cf9d",
+      "trace_duration_s": 28.759296608999648,
+      "steps_sum_s": 28.759,
+      "recalculated_amcl_error_m": 0.25795594103589786
+    },
+    {
+      "trip_id": "300c9509bcd348c1ae4efe1cdc66f255",
+      "trace_duration_s": 115.41345803200056,
+      "steps_sum_s": 115.415,
+      "recalculated_amcl_error_m": 0.14955776978839694
+    },
+    {
+      "trip_id": "cf4378277be54763a73dc08ad2bcd4ea",
+      "trace_duration_s": 19.083004333000645,
+      "steps_sum_s": 19.083000000000002,
+      "recalculated_amcl_error_m": 0.12309637170688446
+    },
+    {
+      "trip_id": "6d53092d75094c1ea5115e37efcb0e65",
+      "trace_duration_s": 120.07767096099997,
+      "steps_sum_s": 120.07799999999999,
+      "recalculated_amcl_error_m": 0.11140966507139707
+    },
+    {
+      "trip_id": "cf38e9cc1e7b47259aa3cfb56e7bdc92",
+      "trace_duration_s": 30.17479636600001,
+      "steps_sum_s": 30.175,
+      "recalculated_amcl_error_m": 0.1929014299325693
+    },
+    {
+      "trip_id": "978ee5d628a44089be74360095dfd41c",
+      "trace_duration_s": 119.06329686499885,
+      "steps_sum_s": 119.063,
+      "recalculated_amcl_error_m": 0.190319906452594
+    },
+    {
+      "trip_id": "d14fff88534542abb208b3a940d159b5",
+      "trace_duration_s": 19.889209148999726,
+      "steps_sum_s": 19.889,
+      "recalculated_amcl_error_m": 0.18681999672193977
+    },
+    {
+      "trip_id": "b9c75f6f39a2458da8a905c09e4fa4ab",
+      "trace_duration_s": 123.3765269380001,
+      "steps_sum_s": 123.378,
+      "recalculated_amcl_error_m": 0.15741512495419066
+    },
+    {
+      "trip_id": "fb6e93cdded64b888d8e08e46372ad42",
+      "trace_duration_s": 28.61557811700004,
+      "steps_sum_s": 28.615,
+      "recalculated_amcl_error_m": 0.13098499430010951
+    },
+    {
+      "trip_id": "f38087a0855d4c9780232e6ace4b0ffe",
+      "trace_duration_s": 119.15510053499929,
+      "steps_sum_s": 119.154,
+      "recalculated_amcl_error_m": 0.16575510260922924
+    },
+    {
+      "trip_id": "30503a0f009944b8bce19935811df80f",
+      "trace_duration_s": 19.7855305840003,
+      "steps_sum_s": 19.785,
+      "recalculated_amcl_error_m": 0.17984336373263865
+    },
+    {
+      "trip_id": "54e7e4bac1c84498befdb1ee2aa99354",
+      "trace_duration_s": 132.4730422190005,
+      "steps_sum_s": 132.474,
+      "recalculated_amcl_error_m": 0.18837728792508632
+    },
+    {
+      "trip_id": "a4b5b8899ede4afe94dc43ce618dd554",
+      "trace_duration_s": 181.8066213380007,
+      "steps_sum_s": 181.80700000000002,
+      "recalculated_amcl_error_m": 0.15323849526320213
+    }
+  ]
+}
