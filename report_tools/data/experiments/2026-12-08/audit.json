@@ -1,0 +1,155 @@
+{
+  "source_files_sha256": {
+    "elevator_robot/experiment_results/20261208_182608_5ed94a4d/metadata.json": "6290ea5e375d17ef18ad0d9b442641484019f95ae43d9ae5078eb0102790ad6e",
+    "elevator_robot/experiment_results/20261208_182608_5ed94a4d/trials.csv": "5c857e6ced7a9751b6007b2b0a952d87f7aeed3e235ece5114021c7d2d54da9d",
+    "elevator_robot/experiment_results/20261208_182608_5ed94a4d/steps.csv": "5d04297d10e712f7a70e0a8f89497666ffd3b4caff268fdf0f72318c302324d4",
+    "elevator_robot/experiment_results/20261208_182608_5ed94a4d/commands.csv": "18bc97b6317af5f3c0c8c366e6a48d679540d23de82f4ea777c61db447e4ec34",
+    "elevator_robot/experiment_results/20261208_182608_5ed94a4d/manager_events.jsonl": "e365ae2d62ff0acb41e95fc066dd04294ed55826cfd776628561ceb4a04cab25",
+    "elevator_robot/experiment_results/20261208_182608_5ed94a4d/events.jsonl": "5a35be8e5b2ef3f47a776e648ae09404be9fe5f06532acfaf1a4c5f2d4eec305",
+    "elevator_robot/experiment_results/20261208_182608_5ed94a4d/summary.json": "cba3ab33c123292f8962055c7a0d3931f216b0f8abc61aa281a185c13c408ed3",
+    "elevator_robot/experiment_results/20261208_183826_b486d331/metadata.json": "ad3b282c6100533f6e8fd84f12ca992682fbd2320ee99d13a4d0d8535f05d1a8",
+    "elevator_robot/experiment_results/20261208_183826_b486d331/trials.csv": "158f46d9386e4714e403b95d4cdad923b8d7b4fd49ffbd6c722360e0d40ce7c6",
+    "elevator_robot/experiment_results/20261208_183826_b486d331/steps.csv": "cfe599292f53fed8d8c8ed0d971b4cbf6ae3f6747dd88d8e277bf9499a78f5a4",
+    "elevator_robot/experiment_results/20261208_183826_b486d331/commands.csv": "f7bdbdc7f3474460bec9afaef96fdb1d886ef049a6e69c8e6d5373193f69c18d",
+    "elevator_robot/experiment_results/20261208_183826_b486d331/manager_events.jsonl": "4f5e5e494c7bea58f6c918f718cf846029b84acf1ba2f71cea5166c26c1ee238",
+    "elevator_robot/experiment_results/20261208_183826_b486d331/events.jsonl": "1dc56cdec59cd28f1880a072a3c3773aa0ce8feb48378b90928c8711bf466cdd",
+    "elevator_robot/experiment_results/20261208_183826_b486d331/summary.json": "230910ff4cea700c254e62cc7550d81b5b9c3427d8cf727e0eae55a1300a5172",
+    "elevator_robot/experiment_results/20261208_185757_bd587084/metadata.json": "f835f03c6f93531c4f0167013a8e1907547cd9dd8786f198a505ccbeff6a55f3",
+    "elevator_robot/experiment_results/20261208_185757_bd587084/trials.csv": "e10fc1d82011ffd136f973a49240e9b42162a00047c2ec94a97e308c3ffa72df",
+    "elevator_robot/experiment_results/20261208_185757_bd587084/steps.csv": "7e6261f77234910898abbbf79bd3e74bcdc5299f6c9acafe830ed787febd5123",
+    "elevator_robot/experiment_results/20261208_185757_bd587084/commands.csv": "985c82b55c057cae203ec0545aa16c4c0bcba20d2ae6513cb05acd2ea7537be3",
+    "elevator_robot/experiment_results/20261208_185757_bd587084/manager_events.jsonl": "b711be27fc3dee9531336b0557649b256a23139aa5b3b000935d34947b0a6142",
+    "elevator_robot/experiment_results/20261208_185757_bd587084/events.jsonl": "86d61789cc78125568065ca7cf9390b96b1840c5861c4d36b7ed4d4ac14c6065",
+    "elevator_robot/experiment_results/20261208_185757_bd587084/summary.json": "cba3ab33c123292f8962055c7a0d3931f216b0f8abc61aa281a185c13c408ed3",
+    "elevator_robot/experiment_results/20261208_190757_7576e574/metadata.json": "dace53905f28891a013a670500ceede333bc67163db88a3b0150584b79d89b74",
+    "elevator_robot/experiment_results/20261208_190757_7576e574/trials.csv": "a2f9de55078bfffe9a942522e23a496b40df443b5bac2c336657bf020799f8d8",
+    "elevator_robot/experiment_results/20261208_190757_7576e574/steps.csv": "93787ea976c67c667f052785860303e777401a6891ce712af7d2a0c376ddd571",
+    "elevator_robot/experiment_results/20261208_190757_7576e574/commands.csv": "baea42d57ff70bc5c67d24d3179835c67b2db3216858eb478859aac5f0b44d64",
+    "elevator_robot/experiment_results/20261208_190757_7576e574/manager_events.jsonl": "0b5a3b3a7c95a4f26d808466e29e05c280a77bac454ceaebead734265903c198",
+    "elevator_robot/experiment_results/20261208_190757_7576e574/events.jsonl": "89fdcc2ea168a68e8d187228c5fe97f6bcdb58925f40be94accdf8a2178cf0ef",
+    "elevator_robot/experiment_results/20261208_190757_7576e574/summary.json": "8df3bba46845b952a4925d11250d948b06e3cb13decbbbc1f2c89a6de3aa9069"
+  },
+  "reference_config_sha256": "18deee822eb54a6b299813bc6040ff326cee9693db219497e66c9c17f315bb20",
+  "session_config_matches": {
+    "20261208_182608_5ed94a4d": false,
+    "20261208_183826_b486d331": false,
+    "20261208_185757_bd587084": false,
+    "20261208_190757_7576e574": false
+  },
+  "checks": [
+    {
+      "trip_id": "06fc945edfb1437e991909e5700bd29c",
+      "trace_duration_s": 23.402407949999542,
+      "steps_sum_s": 23.403,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "2ab93b1afee7452a9755e1ed0b7dbb7b",
+      "trace_duration_s": 119.10112170499997,
+      "steps_sum_s": 119.102,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "7b3e97cae4804652b291e6a10c0f20b0",
+      "trace_duration_s": 20.690453574999992,
+      "steps_sum_s": 20.691000000000003,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "2a6ba2af84c94d6d9587c92bdef92663",
+      "trace_duration_s": 28.870260715000768,
+      "steps_sum_s": 28.87,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "7650b8f37f5a415085f94602b39a78b5",
+      "trace_duration_s": 115.78196997000123,
+      "steps_sum_s": 115.782,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "252c29a567524133a177df33ccb52945",
+      "trace_duration_s": 20.188276951999796,
+      "steps_sum_s": 20.189,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "bcadac5325784eb78ae84fd961cb07e9",
+      "trace_duration_s": 137.70121675600058,
+      "steps_sum_s": 137.702,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "efd41ba9fdf24a1ea72645bcfd2946d2",
+      "trace_duration_s": 107.79500150499916,
+      "steps_sum_s": 107.796,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "c331b3b757f0461e9d6a622583c0a67c",
+      "trace_duration_s": 108.80903401199976,
+      "steps_sum_s": 108.81,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "6472bedd15d54a6ba469690a36b7ea85",
+      "trace_duration_s": 123.44515940600104,
+      "steps_sum_s": 123.444,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "38b250ac350f455ca9f4e66349710c1d",
+      "trace_duration_s": 132.63101338900015,
+      "steps_sum_s": 132.629,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "ae72f61ef6bf40a88d39c952960b8856",
+      "trace_duration_s": 114.32493135000004,
+      "steps_sum_s": 114.325,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "7d7a8ed7ee3242dc98121d9d66eec695",
+      "trace_duration_s": 115.74882392799918,
+      "steps_sum_s": 115.751,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "894dc2a61831428db4b27c6ad7210d98",
+      "trace_duration_s": 30.319529898999463,
+      "steps_sum_s": 30.32,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5",
+      "trace_duration_s": 114.13904790699962,
+      "steps_sum_s": 114.138,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "a45549fd235f4e0d9fe4690bd947b5a4",
+      "trace_duration_s": 18.686169627999334,
+      "steps_sum_s": 18.686,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "5f2017345d6f4e679eeece0f811d6fff",
+      "trace_duration_s": 124.0441114460009,
+      "steps_sum_s": 124.046,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "675d424c1634404c9712f34bd06baf93",
+      "trace_duration_s": 127.95566994799992,
+      "steps_sum_s": 127.955,
+      "recalculated_amcl_error_m": null
+    },
+    {
+      "trip_id": "cd0abdeb154246fabbff90fc548f08f2",
+      "trace_duration_s": 122.30065362200003,
+      "steps_sum_s": 122.301,
+      "recalculated_amcl_error_m": null
+    }
+  ]
+}

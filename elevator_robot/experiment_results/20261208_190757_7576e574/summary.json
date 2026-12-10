@@ -1,0 +1,8 @@
+{
+  "selection": "COMPLETED",
+  "completed": 3,
+  "by_route": {
+    "101->202": 2,
+    "202->101": 1
+  }
+}

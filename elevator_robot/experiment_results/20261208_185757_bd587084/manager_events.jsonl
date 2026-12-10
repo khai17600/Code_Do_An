@@ -1,0 +1,59 @@
+{"event": "step", "t_mono": 13194.440168147, "trip_id": "894dc2a61831428db4b27c6ad7210d98", "step": "STARTING"}
+{"event": "trip_config", "t_mono": 13194.440307361, "trip_id": "894dc2a61831428db4b27c6ad7210d98", "AMCL_STABILIZE_TIME": 5.0, "EXIT_DISTANCE_THRESHOLD": 1.5, "EXIT_CONFIRM_TIME": 1.0, "EXIT_DOOR_DELAY": 2.0, "POST_EXIT_SETTLE_TIME": 1.5, "heartbeat_timeout": 10.0, "retry_interval": 2.0, "max_attempts": 4, "broker_host": "10.11.57.224", "broker_port": 1883, "start_floor": 1, "destination_floor": 1, "destination_room": 102}
+{"event": "step", "t_mono": 13194.447787468, "trip_id": "894dc2a61831428db4b27c6ad7210d98", "step": "GOING_TO_ROOM"}
+{"event": "goal_sent", "t_mono": 13194.449743615, "trip_id": "894dc2a61831428db4b27c6ad7210d98", "action": "Navigation room 102"}
+{"event": "goal_accepted", "t_mono": 13194.500520759, "trip_id": "894dc2a61831428db4b27c6ad7210d98", "action": "Navigation room 102"}
+{"event": "goal_result", "t_mono": 13224.754736957, "trip_id": "894dc2a61831428db4b27c6ad7210d98", "action": "Navigation room 102", "status": 4}
+{"event": "step", "t_mono": 13224.759388883, "trip_id": "894dc2a61831428db4b27c6ad7210d98", "step": "COMPLETED"}
+{"event": "trip_finished", "t_mono": 13224.759698046, "trip_id": "894dc2a61831428db4b27c6ad7210d98", "result": "COMPLETED", "detail": null, "failure_class": null, "manager_total_s": 30.319529898999463}
+{"event": "step", "t_mono": 13234.441619705, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "step": "STARTING"}
+{"event": "trip_config", "t_mono": 13234.441785211, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "AMCL_STABILIZE_TIME": 5.0, "EXIT_DISTANCE_THRESHOLD": 1.5, "EXIT_CONFIRM_TIME": 1.0, "EXIT_DOOR_DELAY": 2.0, "POST_EXIT_SETTLE_TIME": 1.5, "heartbeat_timeout": 10.0, "retry_interval": 2.0, "max_attempts": 4, "broker_host": "10.11.57.224", "broker_port": 1883, "start_floor": 1, "destination_floor": 2, "destination_room": 201}
+{"event": "step", "t_mono": 13234.460937625, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "step": "GOING_TO_WAIT"}
+{"event": "goal_sent", "t_mono": 13234.466385406, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "action": "Navigation approach_pose"}
+{"event": "goal_accepted", "t_mono": 13234.516700005, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "action": "Navigation approach_pose"}
+{"event": "goal_result", "t_mono": 13259.656260681, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "action": "Navigation approach_pose", "status": 4}
+{"event": "step", "t_mono": 13259.665119369, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "step": "OPENING_DOOR"}
+{"event": "mqtt_request", "t_mono": 13260.570899108, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "request_id": "6bbbe28411de4f83a0b000715c380021", "command": "OPEN_DOOR", "command_seq": 50, "destination_floor": null, "expected_floor": 1, "sends": [{"t_mono": 13259.665369818, "rc": 0}], "attempts": 1, "outcome": "COMPLETED", "detail": null, "failure_class": null, "replies": {"COMPLETED": {"t_mono": 13260.558203497, "state": {"boot_id": "1816177877ebbd1c3e840181ec0d6952", "status_seq": 4121, "uptime_ms": 3993341, "current_floor": 1, "target_floor": 1, "moving": false, "door_state": "OPEN", "door_mode": "ROBOT_HOLD", "error": ""}}}}
+{"event": "door_hold_confirmed", "t_mono": 13260.571062896, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "floor": 1}
+{"event": "step", "t_mono": 13260.57111456, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "step": "ENTERING"}
+{"event": "goal_sent", "t_mono": 13260.578255604, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "action": "RPP entry"}
+{"event": "goal_accepted", "t_mono": 13260.629906567, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "action": "RPP entry"}
+{"event": "goal_result", "t_mono": 13276.141362888, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "action": "RPP entry", "status": 4}
+{"event": "step", "t_mono": 13277.644945782, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "step": "CLOSING_DOOR"}
+{"event": "mqtt_request", "t_mono": 13278.599200252, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "request_id": "95b4a60ff15343749722ff5c58a4e7a4", "command": "CLOSE_DOOR", "command_seq": 51, "destination_floor": null, "expected_floor": 1, "sends": [{"t_mono": 13277.64520725, "rc": 0}], "attempts": 1, "outcome": "COMPLETED", "detail": null, "failure_class": null, "replies": {"COMPLETED": {"t_mono": 13278.56095017, "state": {"boot_id": "1816177877ebbd1c3e840181ec0d6952", "status_seq": 4140, "uptime_ms": 4011341, "current_floor": 1, "target_floor": 1, "moving": false, "door_state": "CLOSED", "door_mode": "CLOSED", "error": ""}}}}
+{"event": "step", "t_mono": 13278.599927017, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "step": "WAITING_ELEVATOR"}
+{"event": "step", "t_mono": 13279.556513878, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "step": "ELEVATOR_MOVING"}
+{"event": "mqtt_request", "t_mono": 13283.622723449, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "request_id": "9a35e14bf1134180ad1c6f81ade6d5d4", "command": "CALL_ELEVATOR", "command_seq": 52, "destination_floor": 2, "expected_floor": null, "sends": [{"t_mono": 13278.600020454, "rc": 0}, {"t_mono": 13280.611108091, "rc": 0}, {"t_mono": 13282.619126134, "rc": 0}], "attempts": 3, "outcome": "COMPLETED", "detail": null, "failure_class": null, "replies": {"ACCEPTED": {"t_mono": 13279.549152718, "state": {"boot_id": "1816177877ebbd1c3e840181ec0d6952", "status_seq": 4142, "uptime_ms": 4012341, "current_floor": 1, "target_floor": 2, "moving": true, "door_state": "CLOSED", "door_mode": "CLOSED", "error": ""}}, "COMPLETED": {"t_mono": 13283.573693669, "state": {"boot_id": "1816177877ebbd1c3e840181ec0d6952", "status_seq": 4151, "uptime_ms": 4016891, "current_floor": 2, "target_floor": 2, "moving": false, "door_state": "OPEN", "door_mode": "AUTO", "error": ""}}}}
+{"event": "step", "t_mono": 13283.622888389, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "step": "OPENING_DOOR"}
+{"event": "mqtt_request", "t_mono": 13284.576438465, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "request_id": "f274bf8c258e4d46876a01bc0195198e", "command": "OPEN_DOOR", "command_seq": 53, "destination_floor": null, "expected_floor": 2, "sends": [{"t_mono": 13283.622994437, "rc": 0}], "attempts": 1, "outcome": "COMPLETED", "detail": null, "failure_class": null, "replies": {"COMPLETED": {"t_mono": 13284.555792676, "state": {"boot_id": "1816177877ebbd1c3e840181ec0d6952", "status_seq": 4152, "uptime_ms": 4017351, "current_floor": 2, "target_floor": 2, "moving": false, "door_state": "OPEN", "door_mode": "ROBOT_HOLD", "error": ""}}}}
+{"event": "door_hold_confirmed", "t_mono": 13284.576628872, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "floor": 2}
+{"event": "step", "t_mono": 13284.576698429, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "step": "SWITCHING_MAP"}
+{"event": "load_map_done", "t_mono": 13284.633952972, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "floor": 2, "result": 0}
+{"event": "step", "t_mono": 13284.634860586, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "step": "LOCALIZING"}
+{"event": "initialpose_sent", "t_mono": 13285.636540442, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "floor": 2, "attempt": 1}
+{"event": "initialpose_sent", "t_mono": 13285.937086068, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "floor": 2, "attempt": 2}
+{"event": "initialpose_sent", "t_mono": 13286.237482759, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "floor": 2, "attempt": 3}
+{"event": "initialpose_sent", "t_mono": 13286.538311089, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "floor": 2, "attempt": 4}
+{"event": "initialpose_sent", "t_mono": 13286.8387723, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "floor": 2, "attempt": 5}
+{"event": "amcl_condition_met", "t_mono": 13288.147097044, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "floor": 2, "distance_m": 0.017187979581873906}
+{"event": "amcl_ready", "t_mono": 13293.149966874, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "floor": 2}
+{"event": "step", "t_mono": 13293.157966959, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "step": "EXITING"}
+{"event": "goal_sent", "t_mono": 13293.163212232, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "action": "RPP exit"}
+{"event": "goal_accepted", "t_mono": 13293.213929548, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "action": "RPP exit"}
+{"event": "goal_result", "t_mono": 13304.306410721, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "action": "RPP exit", "status": 4}
+{"event": "step", "t_mono": 13306.315092726, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "step": "CLOSING_DOOR"}
+{"event": "mqtt_request", "t_mono": 13306.566326576, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "request_id": "b9c1341fc58b4a759e1ffb56df1024be", "command": "CLOSE_DOOR", "command_seq": 54, "destination_floor": null, "expected_floor": 2, "sends": [{"t_mono": 13306.315254742, "rc": 0}], "attempts": 1, "outcome": "COMPLETED", "detail": null, "failure_class": null, "replies": {"COMPLETED": {"t_mono": 13306.549387741, "state": {"boot_id": "1816177877ebbd1c3e840181ec0d6952", "status_seq": 4176, "uptime_ms": 4039951, "current_floor": 2, "target_floor": 2, "moving": false, "door_state": "CLOSED", "door_mode": "CLOSED", "error": ""}}}}
+{"event": "step", "t_mono": 13308.067476539, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "step": "GOING_TO_ROOM"}
+{"event": "goal_sent", "t_mono": 13308.071310966, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "action": "Navigation room 201"}
+{"event": "goal_accepted", "t_mono": 13308.122038051, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "action": "Navigation room 201"}
+{"event": "goal_result", "t_mono": 13348.56370045, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "action": "Navigation room 201", "status": 4}
+{"event": "step", "t_mono": 13348.580309492, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "step": "COMPLETED"}
+{"event": "trip_finished", "t_mono": 13348.580667612, "trip_id": "ecb3efc6879c4b97bc7f0d02d0d842f5", "result": "COMPLETED", "detail": null, "failure_class": null, "manager_total_s": 114.13904790699962}
+{"event": "step", "t_mono": 13364.438034704, "trip_id": "a45549fd235f4e0d9fe4690bd947b5a4", "step": "STARTING"}
+{"event": "trip_config", "t_mono": 13364.438114218, "trip_id": "a45549fd235f4e0d9fe4690bd947b5a4", "AMCL_STABILIZE_TIME": 5.0, "EXIT_DISTANCE_THRESHOLD": 1.5, "EXIT_CONFIRM_TIME": 1.0, "EXIT_DOOR_DELAY": 2.0, "POST_EXIT_SETTLE_TIME": 1.5, "heartbeat_timeout": 10.0, "retry_interval": 2.0, "max_attempts": 4, "broker_host": "10.11.57.224", "broker_port": 1883, "start_floor": 2, "destination_floor": 2, "destination_room": 202}
+{"event": "step", "t_mono": 13364.444395564, "trip_id": "a45549fd235f4e0d9fe4690bd947b5a4", "step": "GOING_TO_ROOM"}
+{"event": "goal_sent", "t_mono": 13364.445612221, "trip_id": "a45549fd235f4e0d9fe4690bd947b5a4", "action": "Navigation room 202"}
+{"event": "goal_accepted", "t_mono": 13364.495912449, "trip_id": "a45549fd235f4e0d9fe4690bd947b5a4", "action": "Navigation room 202"}
+{"event": "goal_result", "t_mono": 13383.114336987, "trip_id": "a45549fd235f4e0d9fe4690bd947b5a4", "action": "Navigation room 202", "status": 4}
+{"event": "step", "t_mono": 13383.122893817, "trip_id": "a45549fd235f4e0d9fe4690bd947b5a4", "step": "COMPLETED"}
+{"event": "trip_finished", "t_mono": 13383.124204332, "trip_id": "a45549fd235f4e0d9fe4690bd947b5a4", "result": "COMPLETED", "detail": null, "failure_class": null, "manager_total_s": 18.686169627999334}

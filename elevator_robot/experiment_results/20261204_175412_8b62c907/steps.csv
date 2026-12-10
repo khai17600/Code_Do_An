@@ -44,15 +44,3 @@ trial,trip_id,step,observed_start_s,observed_end_s,duration_s,timing_source
 5,a4b5b8899ede4afe94dc43ce618dd554,EXITING,64.162,78.374,14.212,manager_monotonic
 5,a4b5b8899ede4afe94dc43ce618dd554,CLOSING_DOOR,78.374,80.026,1.652,manager_monotonic
 5,a4b5b8899ede4afe94dc43ce618dd554,GOING_TO_ROOM,80.026,181.807,101.781,manager_monotonic
-6,2645b81b45ed41109e9dcad23e9a6459,STARTING,0.0,0.006,0.006,manager_monotonic
-6,2645b81b45ed41109e9dcad23e9a6459,GOING_TO_WAIT,0.006,55.153,55.147,manager_monotonic
-6,2645b81b45ed41109e9dcad23e9a6459,OPENING_DOOR,55.153,55.455,0.302,manager_monotonic
-6,2645b81b45ed41109e9dcad23e9a6459,ENTERING,55.455,72.28,16.824,manager_monotonic
-6,2645b81b45ed41109e9dcad23e9a6459,CLOSING_DOOR,72.28,72.484,0.204,manager_monotonic
-6,2645b81b45ed41109e9dcad23e9a6459,WAITING_ELEVATOR,72.484,73.539,1.055,manager_monotonic
-6,2645b81b45ed41109e9dcad23e9a6459,ELEVATOR_MOVING,73.539,78.511,4.973,manager_monotonic
-6,2645b81b45ed41109e9dcad23e9a6459,OPENING_DOOR,78.511,79.466,0.954,manager_monotonic
-6,2645b81b45ed41109e9dcad23e9a6459,SWITCHING_MAP,79.466,79.52,0.055,manager_monotonic
-6,2645b81b45ed41109e9dcad23e9a6459,LOCALIZING,79.52,88.035,8.514,manager_monotonic
-6,2645b81b45ed41109e9dcad23e9a6459,EXITING,88.035,103.296,15.262,manager_monotonic
-6,2645b81b45ed41109e9dcad23e9a6459,CLOSING_DOOR,103.296,118.009,14.713,manager_monotonic
