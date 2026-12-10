@@ -13,8 +13,8 @@ Hệ thống dùng TurtleBot 4, ROS 2 Jazzy, Nav2 và ESP32, trao đổi yêu c�
 - `elevator_robot/docs/`: tài liệu giao thức và thực nghiệm.
 - `Esp32_CH340_2/`: firmware ESP-IDF/PlatformIO, cấu hình phụ thuộc và kiểm thử máy trạng thái C.
 - `Map_turtlebot/`: bản đồ `map4` (tầng 1) và `map5` (tầng 2), gồm PGM và YAML.
-- `elevator_robot/experiment_results/`: chỉ ba phiên ngày **04/12/2026**.
-- `report_tools/`: mã xử lý số liệu, vẽ hình và kiểm thử phục vụ quyển đồ án; dữ liệu tổng hợp chỉ của ngày 04/12.
+- `elevator_robot/experiment_results/`: các chặng hoàn thành trong hai ngày **04/12 và 08/12/2026**, theo từng phiên.
+- `report_tools/`: mã xử lý số liệu, vẽ hình và kiểm thử phục vụ quyển đồ án; dữ liệu tổng hợp theo từng ngày.
 
 Đây là bản chụp các tệp làm việc hiện tại, bao gồm các thay đổi chưa commit ở dự án gốc. Không phải bản phục dựng chính xác mã chạy tại thời điểm thực nghiệm. Không đưa lịch sử Git, môi trường Python, thư mục biên dịch và thư viện do trình quản lý phụ thuộc tải về vào repo.
 
@@ -55,17 +55,24 @@ Việc nạp firmware cần chọn đúng cổng ESP32 trên máy triển khai. 
 
 ## Dữ liệu thực nghiệm
 
-| Phiên | Thư mục | Lượt ghi nhận | Lượt hoàn thành |
-|---|---|---:|---:|
-| A | `20261204_172940_bded4b6a` | 2 | 2 |
-| B | `20261204_173650_5cab6c2c` | 8 | 8 |
-| C | `20261204_175412_8b62c907` | 6 | 5 |
+Mỗi lượt là một chặng từ phòng xuất phát đến phòng đích. Bộ dữ liệu công bố chỉ giữ lượt có kết quả `COMPLETED`, bước cuối `COMPLETED` và tầng robot báo về khớp tầng đích.
 
-Giữ đầy đủ bản ghi của ba phiên: tổng cộng 16 lượt, trong đó 15 hoàn thành và một lượt lỗi đóng cửa. Tập phân tích trong quyển chọn 15 lượt hoàn thành, gồm 6 cùng tầng và 9 khác tầng. Dữ liệu gốc và tệp tổng hợp được lưu riêng để có thể kiểm tra quy tắc chọn mẫu. Không đưa các phiên ngày khác vào repo.
+| Ngày | Phiên có lượt hoàn thành | Cùng tầng | Liên tầng | Tổng lượt | Lệnh MQTT |
+|---|---:|---:|---:|---:|---:|
+| [04/12/2026](report_tools/data/experiments/2026-12-04) | 3 | 6 | 9 | 15 | 47 |
+| [08/12/2026](report_tools/data/experiments/2026-12-08) | 4 | 6 | 13 | 19 | 65 |
+| **Tổng** | **7** | **12** | **22** | **34** | **112** |
 
-`metadata.json` ghi điều kiện thử và cấu hình; `trials.csv` ghi kết quả chuyến; `steps.csv` ghi các bước; `commands.csv` ghi lệnh MQTT; các tệp JSONL ghi sự kiện. Mã băm trong dữ liệu phản ánh các tệp nguồn tại thời điểm ghi/tổng hợp và không phải cam kết rằng bản mã hiện tại trùng với phiên thực nghiệm.
+Trong [dữ liệu theo phiên](elevator_robot/experiment_results), `trials.csv` ghi kết quả từng chặng, `steps.csv` ghi thời gian từng bước và `commands.csv` ghi phản hồi MQTT. Dùng `trip_id` để đối chiếu với trace manager và `request_id` để ghép lệnh với phản hồi. Log sự kiện đã lọc theo lượt. Tuyến và số chu kỳ trong `metadata.json` là kế hoạch ban đầu. Các thống kê mô tả những chặng đã hoàn thành, vì vậy tập công bố không dùng để tính tỷ lệ thành công trên toàn bộ lần thử.
 
-Các script trong `report_tools/scripts` được giữ theo bố trí của workspace gốc. Khi chạy trên máy khác, cần chỉnh đường dẫn đầu vào/đầu ra ở đầu script; tạo các thư mục đầu ra như `figures` khi cần. Script kiểm thử host là mã công cụ, không kèm kết quả kiểm thử các ngày trước.
+Mỗi thư mục tổng hợp theo ngày có bảng chặng, bước, lệnh, tệp thống kê và tệp đối chiếu. Để tạo lại từ thư mục gốc của repo, chạy:
+
+```bash
+python3 report_tools/scripts/summarize_experiments_20261204.py --date 2026-12-04
+python3 report_tools/scripts/summarize_experiments_20261204.py --date 2026-12-08
+```
+
+Script đối chiếu thời gian với trace manager. Sai lệch AMCL chỉ được tính kiểm tra lại khi mã băm cấu hình phòng của phiên trùng với bản cấu hình trong repo. Sai lệch đo tay nằm ở cột `manual_end_error_cm`.
 
 ## Kiểm thử phần mềm
 

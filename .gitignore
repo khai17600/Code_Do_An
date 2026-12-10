@@ -14,3 +14,4 @@
 !*.example
 elevator_robot/experiment_results/*
 !elevator_robot/experiment_results/20261204_*/
+!elevator_robot/experiment_results/20261208_*/

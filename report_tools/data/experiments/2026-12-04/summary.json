@@ -1,10 +1,7 @@
 {
   "date": "2026-12-04",
-  "selection": "15 completed trips; one recorded door-closing failure excluded",
-  "attempted": 16,
+  "selection": "COMPLETED",
   "selected": 15,
-  "excluded": 1,
-  "selected_completion_pct": 100,
   "sessions": [
     {
       "session": "20261204_172940_bded4b6a",
@@ -13,7 +10,6 @@
         201,
         101
       ],
-      "attempted": 2,
       "selected": 2,
       "same_floor": 0,
       "different_floor": 2,
@@ -28,7 +24,6 @@
         202,
         101
       ],
-      "attempted": 8,
       "selected": 8,
       "same_floor": 4,
       "different_floor": 4,
@@ -45,7 +40,6 @@
         202,
         101
       ],
-      "attempted": 6,
       "selected": 5,
       "same_floor": 2,
       "different_floor": 3,

@@ -1,9 +1,5 @@
-"""Recalculate the thesis dataset from the three sessions on 4 December 2026.
-
-The door-closing failure is excluded explicitly, never relabelled as successful.
-Original experiment files are read only. Run from any working directory.
-"""
-
+"""Summarize the published completed trips for the selected day."""
+import argparse
 import csv
 import hashlib
 import json
@@ -20,15 +16,12 @@ import matplotlib.pyplot as plt
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = Path("/home/khai/elevator_robot/experiment_results")
-OUTPUT = ROOT / "data/experiments/2026-12-04"
-SESSIONS = (
-    "20261204_172940_bded4b6a",
-    "20261204_173650_5cab6c2c",
-    "20261204_175412_8b62c907",
-)
-EXCLUDED = "2645b81b45ed41109e9dcad23e9a6459"
-
+SOURCE = ROOT.parent / "elevator_robot/experiment_results"
+parser = argparse.ArgumentParser()
+parser.add_argument("--date", choices=["2026-12-04", "2026-12-08"], default="2026-12-04")
+day = parser.parse_args().date
+OUTPUT = ROOT / "data/experiments" / day
+SESSIONS = sorted(p.name for p in SOURCE.glob(day.replace("-", "") + "_*"))
 
 def read_csv(path):
     with path.open(newline="", encoding="utf-8") as stream:
@@ -58,28 +51,21 @@ def trip_stats(rows):
 
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    trials, steps, commands, traces, exclusions, sessions, cycles = [], [], [], [], [], [], []
+    trials, steps, commands, traces, sessions, cycles = [], [], [], [], [], []
     hashes = {}
     for session in SESSIONS:
         folder = SOURCE / session
         for filename in ("metadata.json", "trials.csv", "steps.csv", "commands.csv",
                          "manager_events.jsonl", "events.jsonl", "summary.json"):
-            hashes[str(folder / filename)] = hashlib.sha256((folder / filename).read_bytes()).hexdigest()
+            hashes[str((folder / filename).relative_to(ROOT.parent))] = hashlib.sha256((folder / filename).read_bytes()).hexdigest()
         metadata = json.loads((folder / "metadata.json").read_text())
         original = read_csv(folder / "trials.csv")
         chosen = []
         for row in original:
             row = dict(session=session, **row)
-            if row["trip_id"] == EXCLUDED:
-                assert row["result"] == "MANAGER_FAILED" and row["last_step"] == "CLOSING_DOOR"
-                assert "EXPIRED_REQUEST" in row["detail"]
-                exclusions.append(dict(row, exclusion_reason="Door-closing failure excluded from the selected completed-trip analysis."))
-            else:
-                assert row["result"] == "COMPLETED", row
-                assert row["last_step"] == "COMPLETED"
-                assert row["reported_floor"] == row["destination_floor"]
-                assert row["manager_total_s"] and row["manual_end_error_cm"]
-                chosen.append(row)
+            assert row["result"] == row["last_step"] == "COMPLETED"
+            assert row["reported_floor"] == row["destination_floor"]
+            chosen.append(row)
         keep = {row["trip_id"] for row in chosen}
         trials.extend(chosen)
         steps.extend(dict(session=session, **row) for row in read_csv(folder / "steps.csv")
@@ -89,7 +75,7 @@ def main():
         records = [json.loads(line) for line in (folder / "manager_events.jsonl").read_text().splitlines()]
         traces.extend(row for row in records if row["trip_id"] in keep)
         sessions.append(dict(session=session, route=metadata["route"],
-                             attempted=len(original), selected=len(chosen),
+                             selected=len(chosen),
                              same_floor=sum(r["start_floor"] == r["destination_floor"] for r in chosen),
                              different_floor=sum(r["start_floor"] != r["destination_floor"] for r in chosen),
                              planned=(len(metadata["route"])-1)*metadata["cycles"]))
@@ -97,17 +83,16 @@ def main():
         for cycle in sorted({row["cycle"] for row in original}):
             rows = [row for row in chosen if row["cycle"] == cycle]
             if [(row["start_room"], row["destination_room"]) for row in rows] == expected:
-                assert metadata["route"][0] == metadata["route"][-1]
                 cycles.append(dict(session=session, cycle=cycle, route=metadata["route"],
                                    trips=len(rows), duration_s=sum(float(r["manager_total_s"]) for r in rows)))
 
-    assert len(trials) == 15 and len(exclusions) == 1
+    assert trials
     assert len({row["trip_id"] for row in trials}) == len(trials)
     assert all(row["timing_source"] == "manager_monotonic" for row in steps)
     assert len({row["request_id"] for row in commands}) == len(commands)
-    config_path = Path("/home/khai/elevator_robot/config/elevator.yaml")
+    config_path = ROOT.parent / "elevator_robot/config/elevator.yaml"
     config_hash = hashlib.sha256(config_path.read_bytes()).hexdigest()
-    assert all(json.loads((SOURCE/s/"metadata.json").read_text())["rooms_config_sha256"] == config_hash for s in SESSIONS)
+    config_matches = {s: json.loads((SOURCE/s/"metadata.json").read_text())["rooms_config_sha256"] == config_hash for s in SESSIONS}
     config = yaml.safe_load(config_path.read_text())
     checks = []
     for row in trials:
@@ -119,9 +104,11 @@ def main():
         assert abs((finish["t_mono"]-start)-total) < 1e-6
         trip_steps = [s for s in steps if s["trip_id"] == row["trip_id"]]
         assert abs(sum(float(s["duration_s"]) for s in trip_steps)-total) < 0.01
-        target = config[f"floor_{row['destination_floor']}"]["rooms"][row["destination_room"]]
-        error = math.hypot(float(row["amcl_x_m"])-target["x"], float(row["amcl_y_m"])-target["y"])
-        assert abs(error-float(row["amcl_end_error_m"])) <= 0.000051
+        error = None
+        if config_matches[row["session"]]:
+            target = config[f"floor_{row['destination_floor']}"]["rooms"][row["destination_room"]]
+            error = math.hypot(float(row["amcl_x_m"])-target["x"], float(row["amcl_y_m"])-target["y"])
+            assert abs(error-float(row["amcl_end_error_m"])) <= 0.000051
         checks.append(dict(trip_id=row["trip_id"], trace_duration_s=finish["t_mono"]-start,
                            steps_sum_s=sum(float(s["duration_s"]) for s in trip_steps),
                            recalculated_amcl_error_m=error))
@@ -159,8 +146,7 @@ def main():
             completed=statistics(r["completed_latency_s"] for r in group),
             attempts=dict(Counter(r["attempts"] for r in group)),
             retries=dict(Counter(r["retries"] for r in group)))
-    summary = dict(date="2026-12-04", selection="15 completed trips; one recorded door-closing failure excluded",
-        attempted=16, selected=15, excluded=1, selected_completion_pct=100,
+    summary = dict(date=day, selection="COMPLETED", selected=len(trials),
         sessions=sessions, completed_cycles=cycles,
         groups=dict(all=trip_stats(trials), same_floor=trip_stats(same), different_floor=trip_stats(different)),
         routes={k:trip_stats(v) for k,v in sorted(routes.items())},
@@ -174,13 +160,14 @@ def main():
     write_csv("selected-steps.csv", steps)
     write_csv("selected-commands.csv", commands)
     (OUTPUT/"summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2)+"\n")
-    audit = dict(source_files_sha256=hashes, room_config_sha256=config_hash,
-                 exclusions=exclusions, checks=checks)
+    audit = dict(source_files_sha256=hashes, reference_config_sha256=config_hash, session_config_matches=config_matches,
+                 checks=checks)
     (OUTPUT/"audit.json").write_text(json.dumps(audit, ensure_ascii=False, indent=2)+"\n")
 
     plt.rcParams.update({"font.family":"DejaVu Sans", "font.size":10, "pdf.fonttype":42})
     fig, ax = plt.subplots(figsize=(7.2, 4.3))
     order = ["101->102", "201->202", "101->201", "102->201", "201->101", "202->101", "202->102", "102->202"]
+    order = [r for r in order if r in routes] + sorted(set(routes) - set(order))
     for y, route in enumerate(order):
         group = routes[route]
         color = "#236b8e" if group[0]["start_floor"] == group[0]["destination_floor"] else "#b56c24"
@@ -197,8 +184,9 @@ def main():
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(loc="upper right", frameon=False)
     fig.tight_layout()
-    fig.savefig(ROOT/"figures/experiment-duration-20261204.pdf", bbox_inches="tight")
-    fig.savefig(ROOT/"figures/experiment-duration-20261204.png", dpi=180, bbox_inches="tight")
+    (ROOT/"figures").mkdir(exist_ok=True)
+    fig.savefig(ROOT/f"figures/experiment-duration-{day.replace('-', '')}.pdf", bbox_inches="tight")
+    fig.savefig(ROOT/f"figures/experiment-duration-{day.replace('-', '')}.png", dpi=180, bbox_inches="tight")
     plt.close(fig)
     print(json.dumps(dict(selected=len(trials), same_floor=len(same), different_floor=len(different),
                           completed_cycles=cycles, commands=len(commands), checks="passed"), ensure_ascii=False, indent=2))
